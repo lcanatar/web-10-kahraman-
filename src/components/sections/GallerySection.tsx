@@ -54,21 +54,30 @@ export function GallerySection() {
           desc="Spor, doğa ve dostluk; aynı hayatın birbirini tamamlayan parçaları."
         />
 
-        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {GALLERY.map((photo, i) =>
-            photo.src ? (
+        <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3">
+          {GALLERY.map((photo, i) => {
+            /** Panorama kareler satırın tamamını kaplar, diğerleri dikey durur. */
+            const shape = photo.wide
+              ? 'aspect-[2/1] lg:col-span-3'
+              : 'aspect-[4/5]';
+
+            return photo.src ? (
               <button
                 key={i}
                 type="button"
                 onClick={() => setOpenIndex(i)}
                 aria-label={`${photo.alt} — büyüt`}
-                className="group relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-neutral-200 shadow-sm transition-shadow hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-blue"
+                className={`group relative w-full overflow-hidden rounded-2xl bg-neutral-200 shadow-sm transition-shadow hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-blue ${shape}`}
               >
                 <Image
                   src={photo.src}
                   alt={photo.alt}
                   fill
-                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                  sizes={
+                    photo.wide
+                      ? '(min-width: 1280px) 1152px, 100vw'
+                      : '(min-width: 1280px) 384px, (min-width: 1024px) 33vw, 100vw'
+                  }
                   className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                 />
                 <span className="pointer-events-none absolute inset-0 bg-primary-navy/0 transition-colors duration-300 group-hover:bg-primary-navy/15" />
@@ -76,15 +85,15 @@ export function GallerySection() {
             ) : (
               <div
                 key={i}
-                className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-primary-navy/20 bg-neutral-100"
+                className={`flex w-full flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-primary-navy/20 bg-neutral-100 ${shape}`}
               >
                 <ImageIcon className="h-8 w-8 text-primary-navy/25" aria-hidden="true" />
                 <span className="px-4 text-center text-xs font-medium uppercase tracking-wider text-primary-navy/40">
                   {photo.hint}
                 </span>
               </div>
-            )
-          )}
+            );
+          })}
         </div>
       </div>
 

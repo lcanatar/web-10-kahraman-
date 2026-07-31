@@ -2,32 +2,50 @@
  * Fotoğraf yuvaları. `src` null olduğu sürece sayfada tasarımlı bir yer tutucu
  * gösterilir; dosya geldiğinde public/ altına konur ve buradaki src doldurulur.
  *
- * Toplam 8 yuva: portre + biyografi görseli + 6 galeri karesi.
+ * Kaynak kareler telefon fotoğrafı olduğu için siyah kenarlıkları ve ekran
+ * arayüzü şeritleri kırpılıp public/images altına yazılmıştır.
  */
 export type Photo = {
   src: string | null;
   alt: string;
   /** Yer tutucu üzerinde gösterilen kısa etiket. */
   hint: string;
+  /** Galeride tüm satırı kaplayan geniş kare (panorama). */
+  wide?: boolean;
 };
 
 export const PORTRAIT: Photo = {
-  src: null, // '/images/portrait.jpg'
-  alt: 'Murat Nedim Kahraman portresi',
+  src: '/images/portrait.jpg',
+  alt: 'Murat Nedim Kahraman portresi — Boğaz kıyısında gün batımı',
   hint: 'Portre',
 };
 
 export const ABOUT_PHOTO: Photo = {
-  src: null, // '/images/about.jpg'
-  alt: 'Murat Nedim Kahraman',
+  src: '/images/about.jpg',
+  alt: 'Murat Nedim Kahraman — meditasyon duruşunda',
   hint: 'Biyografi görseli',
 };
 
 export const GALLERY: readonly Photo[] = [
-  { src: null, alt: 'Murat Nedim Kahraman — yüzme', hint: 'Yüzme' },
-  { src: null, alt: 'Murat Nedim Kahraman — aikido', hint: 'Aikido' },
-  { src: null, alt: 'Murat Nedim Kahraman — dalgıçlık', hint: 'Dalgıçlık' },
-  { src: null, alt: 'Murat Nedim Kahraman — doğa yürüyüşü', hint: 'Yürüyüş' },
-  { src: null, alt: 'Murat Nedim Kahraman — takım sporları', hint: 'Takım sporları' },
-  { src: null, alt: 'Murat Nedim Kahraman — günlük yaşam', hint: 'Yaşamdan' },
+  {
+    src: '/images/gallery/manzara.jpg',
+    alt: 'Murat Nedim Kahraman — koy manzarasına karşı, kollar iki yana açık',
+    hint: 'Doğa',
+    wide: true,
+  },
+  {
+    src: '/images/gallery/kurek.jpg',
+    alt: 'Murat Nedim Kahraman — Haliç’te kürek takımıyla',
+    hint: 'Takım sporları',
+  },
+  {
+    src: '/images/gallery/gunluk.jpg',
+    alt: 'Murat Nedim Kahraman — günlük yaşamdan bir kare',
+    hint: 'Yaşamdan',
+  },
+  {
+    src: '/images/gallery/persembe-pazari.jpg',
+    alt: 'Perşembe Pazarı — ticaret hayatının geçtiği sokaklar',
+    hint: 'Perşembe Pazarı',
+  },
 ];
