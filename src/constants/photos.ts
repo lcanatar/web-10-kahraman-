@@ -39,9 +39,9 @@ export const GALLERY: readonly Photo[] = [
     hint: 'Takım sporları',
   },
   {
-    src: '/images/gallery/gunluk.jpg',
-    alt: 'Murat Nedim Kahraman — günlük yaşamdan bir kare',
-    hint: 'Yaşamdan',
+    src: '/images/gallery/maraton.jpg',
+    alt: 'Murat Nedim Kahraman — tarihi çarşıda koşu etkinliğinde, göğüs numarası 1018',
+    hint: 'Koşu',
   },
   {
     src: '/images/gallery/persembe-pazari.jpg',
